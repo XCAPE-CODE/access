@@ -1,0 +1,59 @@
+name: Request access to XCAPE
+description: Ask for read access to the private XCAPE repository.
+title: "Access request: <your name>"
+labels: ["access-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for your interest in **XCAPE** (X-ray Colliding-wind Absorbed-Plasma Emission).
+        After approval, you will receive an invitation from GitHub (read access) to the account that opens this issue.
+
+        **Privacy note:** this repository is public, so everything you write in this form is visible to anyone.
+        Do not enter private information (e.g. phone numbers). If you prefer not to give your details publicly,
+        write to the corresponding author of the XCAPE paper instead.
+  - type: input
+    id: name
+    attributes:
+      label: Full name
+      placeholder: e.g. Jane Doe
+    validations:
+      required: true
+  - type: input
+    id: affiliation
+    attributes:
+      label: Affiliation
+      description: Institute, city, country.
+      placeholder: e.g. INAF - Osservatorio Astronomico di Palermo, Italy
+    validations:
+      required: true
+  - type: dropdown
+    id: position
+    attributes:
+      label: Position
+      options:
+        - Student (MSc / PhD)
+        - Postdoc
+        - Staff researcher / faculty
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: Intended use of XCAPE
+      description: Science case and simulations you plan to post-process (systems, code, dimensionality).
+      placeholder: e.g. X-ray lightcurves of 3D PLUTO simulations of an O+O colliding-wind binary.
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Conditions of use
+      options:
+        - label: I understand that XCAPE is distributed under the GNU General Public License, version 3.
+          required: true
+        - label: I will cite the XCAPE paper (Orlando et al. 2026) in publications based on XCAPE or on modified versions of it.
+          required: true
+        - label: I agree that the information in this form is publicly visible on GitHub.
+          required: true
